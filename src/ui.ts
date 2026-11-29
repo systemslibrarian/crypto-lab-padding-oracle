@@ -1060,7 +1060,7 @@ async function initAEADDemo(): Promise<void> {
           </div>
         `;
       }
-      announce('AES-GCM rejected tampered ciphertext. No oracle possible.');
+      announce('AES-GCM rejected the tampered ciphertext. No CBC padding-validity result was exposed.');
     } finally {
       tamperBtn.disabled = false;
     }

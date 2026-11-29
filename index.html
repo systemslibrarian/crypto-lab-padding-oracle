@@ -762,7 +762,7 @@
           <article class="defense-card" role="listitem" aria-labelledby="defense-etm-title">
             <h3 id="defense-etm-title" class="defense-card__title">Defense 1: Encrypt-then-MAC</h3>
             <p>
-              Compute a MAC over the IV, ciphertext, and relevant context (not the plaintext alone).
+              Compute a MAC over the record context, IV, and ciphertext (not the plaintext alone).
               Verify the MAC before attempting decryption. If the MAC is invalid,
               reject immediately — no decryption, no padding, no oracle.
             </p>
@@ -770,10 +770,10 @@
               <strong>Requires:</strong> Constant-time MAC comparison.
               Timing differences in comparison can still leak information.
             </p>
-            <div class="defense-flow" role="group" aria-label="Encrypt-then-MAC flow">
+            <div class="defense-flow" role="group" aria-label="Encrypt-then-MAC flow: encrypt with CBC, authenticate the record context, IV, and ciphertext, verify that MAC first, then decrypt">
               <span class="flow-step">Encrypt (CBC)</span>
               <span class="flow-arrow" aria-hidden="true">→</span>
-              <span class="flow-step">MAC(ciphertext)</span>
+              <span class="flow-step">MAC(context + IV + ciphertext)</span>
               <span class="flow-arrow" aria-hidden="true">→</span>
               <span class="flow-step flow-step--verify">Verify MAC first</span>
               <span class="flow-arrow" aria-hidden="true">→</span>
@@ -807,12 +807,12 @@
               padding, and their authenticated-decryption interface must not release plaintext
               when tag verification fails. Uniform failures expose no CBC padding result to query.
             </p>
-            <div class="defense-flow" role="group" aria-label="AEAD decryption flow">
-              <span class="flow-step flow-step--verify">Check auth tag (first!)</span>
+            <div class="defense-flow" role="group" aria-label="AEAD decryption flow: perform authenticated decryption, then either release plaintext if the tag verifies or return failure without releasing plaintext">
+              <span class="flow-step flow-step--verify">Authenticated decrypt</span>
               <span class="flow-arrow" aria-hidden="true">→</span>
-              <span class="flow-step flow-step--reject">Reject if invalid</span>
+              <span class="flow-step flow-step--decrypt">Release plaintext only if tag verifies</span>
               <span class="flow-arrow" aria-hidden="true">→</span>
-              <span class="flow-step flow-step--decrypt">Decrypt (only if valid)</span>
+              <span class="flow-step flow-step--reject">Otherwise return failure</span>
             </div>
           </article>
         </div>
@@ -875,7 +875,7 @@
           <h3 id="p6-aead-demo-heading" class="section-title">AES-GCM Live Demo: Tampering Rejected</h3>
           <p>
             Encrypt a message with AES-256-GCM (WebCrypto). Then tamper with the ciphertext
-            and watch authentication fail immediately — with no plaintext revealed.
+            and watch authenticated decryption return failure — with no plaintext revealed.
           </p>
 
           <div class="button-row">

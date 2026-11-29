@@ -259,14 +259,15 @@ function createBlockEl(
 
 /**
  * Animated CBC decryption diagram builder.
- * Creates a step-by-step visual of C[i] → AES_D → XOR with C[i-1] → P[i].
+ * Creates a step-by-step visual of the final block
+ * C[n] → AES_D → XOR with C[n-1] (or the IV when n=1) → P[n].
  */
 export function buildCBCDiagram(container: HTMLElement): void {
   container.innerHTML = `
-    <div class="cbc-diagram" role="img" aria-label="CBC decryption flow: ciphertext block C[i] passes through AES inverse cipher to produce an intermediate value, which is XORed with the previous ciphertext block C[i minus 1] to yield plaintext block P[i]. The plaintext's final bytes are then checked for valid PKCS#7 padding — that check is the oracle.">
+    <div class="cbc-diagram" role="img" aria-label="CBC decryption of the final block: ciphertext block C[n] passes through the AES inverse cipher and is XORed with C[n minus 1], or with the initialization vector when n equals 1, to yield the final plaintext block P[n]. PKCS#7 padding is checked only at the trailing end; an aligned message receives an additional full padding block. That padding check is the oracle.">
       <div class="cbc-diagram__row">
         <div class="cbc-block cbc-block--cipher">
-          <span class="cbc-block__label" aria-hidden="true">C[i−1]</span>
+          <span class="cbc-block__label" aria-hidden="true">C[n−1] (or IV if n=1)</span>
           <div class="cbc-block__bytes" aria-hidden="true">
             <span class="hex-byte">c0</span><span class="hex-byte">c1</span>
             <span class="hex-byte">c2</span><span class="hex-byte">…</span>
@@ -274,7 +275,7 @@ export function buildCBCDiagram(container: HTMLElement): void {
         </div>
         <div class="cbc-arrow" aria-hidden="true">→</div>
         <div class="cbc-block cbc-block--cipher">
-          <span class="cbc-block__label" aria-hidden="true">C[i]</span>
+          <span class="cbc-block__label" aria-hidden="true">C[n] (final block)</span>
           <div class="cbc-block__bytes" aria-hidden="true">
             <span class="hex-byte">d0</span><span class="hex-byte">d1</span>
             <span class="hex-byte">d2</span><span class="hex-byte">…</span>
@@ -295,7 +296,7 @@ export function buildCBCDiagram(container: HTMLElement): void {
       </div>
       <div class="cbc-diagram__row">
         <div class="cbc-block cbc-block--plain">
-          <span class="cbc-block__label" aria-hidden="true">P[i] + padding</span>
+          <span class="cbc-block__label" aria-hidden="true">P[n] + trailing padding</span>
           <div class="cbc-block__bytes" aria-hidden="true">
             <span class="hex-byte">p0</span><span class="hex-byte">p1</span>
             <span class="hex-byte">p2</span><span class="hex-byte">…</span>

@@ -58,3 +58,40 @@ test('POODLE is described as the padding-oracle attack it is', () => {
   assert.match(ssl3, /one plaintext byte per ~256 requests/);
   assert.doesNotMatch(readme, /without a traditional padding oracle/);
 });
+
+test('defense diagrams describe the authenticated data and authenticated release boundary', () => {
+  const html = read('index.html');
+
+  assert.match(html, /MAC\(context \+ IV \+ ciphertext\)/);
+  assert.doesNotMatch(html, />MAC\(ciphertext\)</);
+  assert.match(
+    html,
+    /aria-label="Encrypt-then-MAC flow: encrypt with CBC, authenticate the record context, IV, and ciphertext, verify that MAC first, then decrypt"/,
+  );
+
+  assert.match(html, />Authenticated decrypt</);
+  assert.match(html, />Release plaintext only if tag verifies</);
+  assert.match(html, />Otherwise return failure</);
+  assert.doesNotMatch(html, /Check auth tag \(first!\)|Decrypt \(only if valid\)/);
+});
+
+test('CBC diagram scopes chaining and padding to the final block', () => {
+  const visualizer = read('src/visualizer.ts');
+
+  assert.match(visualizer, /C\[n−1\] \(or IV if n=1\)/);
+  assert.match(visualizer, /C\[n\] \(final block\)/);
+  assert.match(visualizer, /P\[n\] \+ trailing padding/);
+  assert.match(visualizer, /an aligned message receives an additional full padding block/);
+  assert.doesNotMatch(visualizer, /P\[i\] \+ padding/);
+});
+
+test('CMS and S/MIME wording distinguishes conditional padding from supported algorithms', () => {
+  const readme = read('README.md');
+  const cms = readme.split('\n').find((line) => line.startsWith('- **CMS / S/MIME**'));
+
+  assert.ok(cms, 'the CMS / S/MIME real-world usage bullet is missing');
+  assert.match(cms, /padding only for content-encryption algorithms that require block-multiple input/);
+  assert.match(cms, /supports both AES-GCM and AES-CBC/);
+  assert.match(cms, /recommends AES-256-GCM when the recipient's capabilities and S\/MIME version are unknown/);
+  assert.doesNotMatch(readme, /Cryptographic Message Syntax uses CBC with PKCS#7 padding for email encryption/);
+});

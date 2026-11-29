@@ -54,7 +54,7 @@ fail against.
 - **ASP.NET encrypted data** — MS10-070 documented padding-dependent error information that could disclose encrypted data such as ViewState and enable tampering. Microsoft's update added authentication to encrypted ASP.NET data.
 - **IPsec ESP** — the Encapsulating Security Payload protocol supports AES-CBC mode for VPN tunnels; implementations must use Encrypt-then-MAC to avoid padding oracles.
 - **OpenSSL / GnuTLS / NSS** — all three major TLS libraries required patches for Lucky Thirteen timing side-channels in their CBC padding validation paths.
-- **PKCS#7 / CMS (S/MIME)** — the Cryptographic Message Syntax uses CBC with PKCS#7 padding for email encryption; Efail (2018) demonstrated related plaintext exfiltration against S/MIME implementations.
+- **CMS / S/MIME** — CMS adds its trailing padding only for content-encryption algorithms that require block-multiple input. S/MIME 4.0 supports both AES-GCM and AES-CBC and recommends AES-256-GCM when the recipient's capabilities and S/MIME version are unknown. Efail (2018) demonstrated plaintext exfiltration risks in S/MIME implementations, including risks enabled by CBC malleability.
 
 ## How to Run Locally
 

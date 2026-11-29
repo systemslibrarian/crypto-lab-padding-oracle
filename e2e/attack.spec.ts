@@ -129,6 +129,9 @@ test('Panel 6 AES-GCM rejects tampering without revealing plaintext', async ({ p
   const result = page.locator('#p6-aead-result');
   await expect(result).toContainText('Tampered ciphertext REJECTED by authentication tag');
   await expect(result).not.toContainText('Unexpected: decryption succeeded');
+  await expect(page.locator('#aria-announcer')).toHaveText(
+    'AES-GCM rejected the tampered ciphertext. No CBC padding-validity result was exposed.',
+  );
   // The protected message must never appear on the page.
   await expect(result).not.toContainText('Secret message protected by AES-GCM');
 });
@@ -255,4 +258,10 @@ test('current TLS and CBC remediation claims are rendered from verified publicat
   await openPanel(page, 5);
   await expect(page.locator('#panel-6')).toContainText('Proper Encrypt-then-MAC and AEAD both stop');
   await expect(page.locator('#panel-6')).toContainText('not a complete fix');
+  await expect(page.getByRole('group', { name: /Encrypt-then-MAC flow/ })).toContainText(
+    'MAC(context + IV + ciphertext)',
+  );
+  await expect(page.getByRole('group', { name: /AEAD decryption flow/ })).toContainText(
+    'Release plaintext only if tag verifies',
+  );
 });
