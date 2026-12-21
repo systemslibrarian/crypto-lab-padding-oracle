@@ -1,0 +1,18 @@
+[
+  {
+    "label": "AES specification",
+    "citation": "National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023.",
+    "doi": "10.6028/NIST.FIPS.197-upd1",
+    "catalogId": "CL11485",
+    "checkedUtc": "2026-12-21",
+    "note": "The defining block-cipher standard."
+  },
+  {
+    "doi": "10.6028/nist.sp.800-38a",
+    "citation": "Morris Dworkin. Recommendation for Block Cipher Modes of Operation: Methods and Techniques. NIST SP 800-38A, 2001.",
+    "catalogId": "CL11473",
+    "checkedUtc": "2026-12-21",
+    "label": "CBC mode specification",
+    "note": "The December 2001 mode-of-operation specification, including CBC."
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "checkedUtc": "2026-12-21T14:21:03.015718+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "catalogId": "CL11485",
+      "catalogRowAtCheck": 35051,
+      "doi": "10.6028/NIST.FIPS.197-upd1",
+      "crossrefDoi": "10.6028/nist.fips.197-upd1",
+      "title": "Advanced Encryption Standard (AES)",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": "2023",
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/fips/197/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.197-upd1",
+      "note": "Catalog year is 2001; the DOI and official source identify the 2023 update. The catalog was not edited."
+    },
+    {
+      "doi": "10.6028/nist.sp.800-38a",
+      "crossrefDoi": "10.6028/nist.sp.800-38a",
+      "title": "Recommendation for Block Cipher Modes of Operation: Methods and Techniques",
+      "crossrefTitle": [
+        "Recommendation for block cipher modes of operation :"
+      ],
+      "crossrefAuthors": [
+        {
+          "given": "M J",
+          "family": "Dworkin",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "authors": [
+        "Morris Dworkin"
+      ],
+      "year": 2001,
+      "publisher": "National Institute of Standards and Technology",
+      "venue": "NIST SP 800-38A",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/sp/800/38/a/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/nist.sp.800-38a",
+      "catalogId": "CL11473",
+      "catalogRowAtCheck": 35039,
+      "citation": "Morris Dworkin. Recommendation for Block Cipher Modes of Operation: Methods and Techniques. NIST SP 800-38A, 2001.",
+      "editionNote": "Cites the December 2001 final publication. The publisher’s December 2026 initial public draft of Revision 1 is a separate edition; this DOI is not assigned to that draft."
+    }
+  ]
+}
