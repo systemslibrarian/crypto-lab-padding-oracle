@@ -139,6 +139,9 @@ def play(program, exercise):
         raise RuntimeError("your program called exit(): return an answer instead") from None
     if errors:
         raise errors[0]
+    if program.__name__ == "forge" and isinstance(answer, tuple) and len(answer) == 2:
+        if not all(isinstance(value, bytes) for value in answer):
+            raise TypeError("forge(oracle) must return tuple[bytes, bytes]: (message, tag).")
     return game.finish(as_sent(answer))
 
 

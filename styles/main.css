@@ -1674,6 +1674,8 @@ body > .challenge-callout {
 body > .challenge-callout a { font-weight: 700; color: var(--color-primary); }
 #challenge {
   /* The shared panel reads these names. They point at this lab's own colours. */
+  /* The shared stylesheet draws the frames of the two badges with --accent, which this lab does not define. */
+  --accent: var(--color-primary);
   --student-accent: var(--color-primary);
   --student-accent-hover: var(--color-chip-text);
   --student-accent-ink: var(--color-bg);
@@ -1703,7 +1705,7 @@ body > .challenge-callout a { font-weight: 700; color: var(--color-primary); }
 }
 /* A program must look exactly as it is typed: no box around each line, and no ligatures that draw
    -> and == as one sign. */
-#challenge pre code { padding: 0; border: 0; background: none; }
+#challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
 #challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
 /* The shared panel paints --student-surface. The tab panel around it takes the same colour. */
 #panel-challenge { background: var(--color-surface); }
