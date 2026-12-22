@@ -1,0 +1,460 @@
+{
+  "recordedAt": "2026-12-22T06:10:36.937Z",
+  "testFile": "src/challenge/padding-recovery.test.ts",
+  "sourceSha256": "aecc706cc1bfbac02322efe843ecb04f3f56b9bd05c9eaaa80ccbc5d6322bf88",
+  "baselineArtifactSha256": "2bfe0f0616b2d690c431be184180a7280a6cd2742cc8b43f047950b2b4abab8f",
+  "restoredArtifactSha256": "2bfe0f0616b2d690c431be184180a7280a6cd2742cc8b43f047950b2b4abab8f",
+  "mutations": [
+    {
+      "name": "every answer is reported as a win",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "65ecd018e36368b95fe8d6ccb31329997e649e2255cc1fc5aa255d637fb2c81a",
+      "failedTest": "the attack wins fresh games with the leaky server and none with Encrypt-then-MAC"
+    },
+    {
+      "name": "the message with its padding wins",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "4258fd57b66358d321feaf1720045dcff68b506e0fe4799ceffae59f00ae103f",
+      "failedTest": "is won by the exact message and by nothing else"
+    },
+    {
+      "name": "the first block alone wins",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "825dcc44c81782695bf751503fc0613a5a919d35990dcd107de7f45872ae03f5",
+      "failedTest": "is won by the exact message and by nothing else"
+    },
+    {
+      "name": "the length of the answer is not compared",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "724c24851e96d10a0f40581e0806ffc5ec247b3fa27f4cd07a1142415a50ec78",
+      "failedTest": "is won by the exact message and by nothing else"
+    },
+    {
+      "name": "one right byte is enough",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "c474c598d6bacad53eb3a5446306b9c3d898ca98f29a55421bcd4c2ec7a0a95d",
+      "failedTest": "is won by the exact message and by nothing else"
+    },
+    {
+      "name": "only the length is compared",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "ef624042ae58393ff72dd5f5697614000763c68b7c65c484c5ccbe7e11738e5d",
+      "failedTest": "is won by the exact message and by nothing else"
+    },
+    {
+      "name": "the answer is compared with the ciphertext",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "bd24b2452faf69bb9b85c2dd883e2ba9a5bd38d531ce5d9426eb39e4c7c50021",
+      "failedTest": "the attack wins fresh games with the leaky server and none with Encrypt-then-MAC"
+    },
+    {
+      "name": "the attached padding is not noticed",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "004d5589dd978dfc16cb042c62a8ddcbc7b1f32667c7aa2fa556eca2e1c7df8d",
+      "failedTest": "is won by the exact message and by nothing else"
+    },
+    {
+      "name": "a wrong cut is not noticed",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "c00df2bf45e6723d4cf31773b5a0449b648c61b2380f455274b85c751db92680",
+      "failedTest": "is won by the exact message and by nothing else"
+    },
+    {
+      "name": "the first block alone is called a wrong cut",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "74b88baf55dc1b53aa2d77f1247bd16974d09dd57982374ee6fdcda67dfbd7af",
+      "failedTest": "is won by the exact message and by nothing else"
+    },
+    {
+      "name": "a wrong byte is called a wrong cut",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "28744745735772f0709080f91f2bb9ba0d23204762670401c2d0ba696a3b160f",
+      "failedTest": "is won by the exact message and by nothing else"
+    },
+    {
+      "name": "the first block is always called wrong",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "60238b7bb2789a61406437d1802d3a6fda135703de598abf3e70cf09da5ee0ce",
+      "failedTest": "is won by the exact message and by nothing else"
+    },
+    {
+      "name": "right bytes are counted wherever they stand",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "5e3be374a9250185fa73742ad226ed7ee574ad905c7623ce2182371f6f8b5337",
+      "failedTest": "is won by the exact message and by nothing else"
+    },
+    {
+      "name": "the leaky exercise gets the Encrypt-then-MAC server",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "1a646bcd6bb1ec6744cb36eb76e4b69494830c74fc661cb62daaf2520cc74571",
+      "failedTest": "the attack wins fresh games with the leaky server and none with Encrypt-then-MAC"
+    },
+    {
+      "name": "the second exercise gets the leaky server",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "6d4ce8bdc112cd0e44d689bf0a4d336a412e1e21a4d84eb8ed8919edf489e43e",
+      "failedTest": "the attack wins fresh games with the leaky server and none with Encrypt-then-MAC"
+    },
+    {
+      "name": "the server says why it refused a pair",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "9c94ce6bde1c73914cc166ab568330c1d395f9c3964a435228d1d78db4bd39be",
+      "failedTest": "the Encrypt-then-MAC server accepts only the pairs it made itself"
+    },
+    {
+      "name": "every answer is turned round",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "8bfe31eeab7c5c84d4c56536ffd62547389a388607388cd68a3570f9d08f3beb",
+      "failedTest": "agrees with OpenSSL about the ciphertexts and about every last byte"
+    },
+    {
+      "name": "the two blocks of a pair change places",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "e50441a963558893c8db35c7ae8050e6535b9941120b2b8cb0ba76e1d803c2a6",
+      "failedTest": "agrees with OpenSSL about the ciphertexts and about every last byte"
+    },
+    {
+      "name": "every game has the same message",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "61ac2c03b582e74613fe69aaf199be99a811510c3852fbf871c7d59470a41166",
+      "failedTest": "makes a new message, key and IV for every game"
+    },
+    {
+      "name": "every game of the page shares one session",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "f112b6f45a7b2ed6f79fb49010850f8117f0754b1981741357d2083e8de3aca2",
+      "failedTest": "makes a new message, key and IV for every game"
+    },
+    {
+      "name": "the characters are not random",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "e2039a1b59f35d956cf6ce8764cb8fec8bf50afed6f63a09d4118926b567182c",
+      "failedTest": "draws every length and every character of the message with the same chance"
+    },
+    {
+      "name": "only half of the characters are used",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "c8de37569f3928829ed7a4c35df444653e604551078c032a3abdbe79bdf8f267",
+      "failedTest": "draws every length and every character of the message with the same chance"
+    },
+    {
+      "name": "shorter messages are allowed",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "f969064db4c482ea5d2392685f6414cdc65f2b8f72ec9971dc1f0ca3aefdf8c1",
+      "failedTest": "pins the limits, the size of a pair and what info() discloses"
+    },
+    {
+      "name": "longer messages are allowed",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "a176d7f5896c8dadc38d7240233855f67582d992617f4d705587186fa82b06d7",
+      "failedTest": "pins the limits, the size of a pair and what info() discloses"
+    },
+    {
+      "name": "the message has fewer different characters",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "cf641f501740a38a2cc9dcfccbd869d39795557d1ea824213f8286f8d95b17a6",
+      "failedTest": "pins the limits, the size of a pair and what info() discloses"
+    },
+    {
+      "name": "the longest message is never drawn",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "91e89f3cdc43efb4b82b0e5dc5d004af79dfd192c2cbf7afef77928c1bac46f6",
+      "failedTest": "draws every length and every character of the message with the same chance"
+    },
+    {
+      "name": "some lengths are drawn more often",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "d0c7703e044182dc11ea3967acb2975b672501927c7884e9fbb312c24545e0ab",
+      "failedTest": "draws every length and every character of the message with the same chance"
+    },
+    {
+      "name": "one more call of info()",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "35efd6acd4cff3af80818dafb53d811a7f4582a62db54ab6f7e104af1f14b900",
+      "failedTest": "pins the limits, the size of a pair and what info() discloses"
+    },
+    {
+      "name": "the limit of info() is not used",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "e934dca5fdc2c0b24e8ed0decb1fc59d69b92feb85694128c6c4cb89aef695b8",
+      "failedTest": "counts every pair, and stops the game at each limit"
+    },
+    {
+      "name": "a longer list is allowed",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "a01156145c1b59b4b2574baa3ac2fb8e9e3ac1fbf54d9f058518584d892f3181",
+      "failedTest": "pins the limits, the size of a pair and what info() discloses"
+    },
+    {
+      "name": "the length of a list is not limited",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "9436ee256b5819cdeb35fa7b3a16a8440e09dea81328eb70608774ab23481837",
+      "failedTest": "stops the game on a wrong list, a wrong pair or an argument to info()"
+    },
+    {
+      "name": "a full list is refused",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "84bc817438db0a9dea3182ac8b173c984d6214470425ac87dd65a6533d1d2e50",
+      "failedTest": "counts every pair, and stops the game at each limit"
+    },
+    {
+      "name": "a larger budget",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "ab24cb11cc00c1af7b89dfa8578f0c32aa350841eb14163f074d7c0cb2de20b9",
+      "failedTest": "pins the limits, the size of a pair and what info() discloses"
+    },
+    {
+      "name": "the budget is not used",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "b5b997a95c9dfe424f6d0f76aaec996608582c953ca4996f7c555c7154c7e2a9",
+      "failedTest": "counts every pair, and stops the game at each limit"
+    },
+    {
+      "name": "the last allowed pair is refused",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "12702da2be4ddf6eccf48efeaec2dce12abb5afdf0f794801f9f374b4e88e602",
+      "failedTest": "counts every pair, and stops the game at each limit"
+    },
+    {
+      "name": "a whole list counts as one pair",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "ee1acd3ab62f2230075dac4476c873ccf4a594ff945cd960c33eff8d834636de",
+      "failedTest": "counts every pair, and stops the game at each limit"
+    },
+    {
+      "name": "more calls are allowed",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "ccc5f0df8fad75836e8efee30d07fc3e688c393ef9549d022d85dc70bc2fb4ca",
+      "failedTest": "pins the limits, the size of a pair and what info() discloses"
+    },
+    {
+      "name": "the last allowed call is refused",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "291c0099249cea287e3c6f3883eab4aa0da86ff010e18e3f0aee445dfc6ceeab",
+      "failedTest": "counts every pair, and stops the game at each limit"
+    },
+    {
+      "name": "the calls are not counted",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "b3eac5ba3b29212b031983f6845e4f3a765961b4313f32b095ed350326e45edf",
+      "failedTest": "counts every pair, and stops the game at each limit"
+    },
+    {
+      "name": "info() costs a pair",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "db0ac3f12d73bccbda8e7f093a69663d4904a4885f45e2562877e49658bfbc3f",
+      "failedTest": "counts every pair, and stops the game at each limit"
+    },
+    {
+      "name": "info() gives the message away",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "93f23a54ad05e0274e0e871572b186b38f2c2c3730558915184c17737e790ab4",
+      "failedTest": "pins the limits, the size of a pair and what info() discloses"
+    },
+    {
+      "name": "info() gives a wrong IV",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "6caf73556ef4a0d64b767c9343440ca7c257bf0bbc746ba3e1b3c3d8304ff263",
+      "failedTest": "pins the limits, the size of a pair and what info() discloses"
+    },
+    {
+      "name": "info() leaves out the second block",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "2a562d0ee8c9a62409af22ed9a011406e4709330dacbe637f8aa19f4bd6a5a50",
+      "failedTest": "pins the limits, the size of a pair and what info() discloses"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "162187438d60a5dddc595f18f0563b7b34d5a2e6d981d3ad68b2885db7700fe9",
+      "failedTest": "stops the game on a wrong list, a wrong pair or an argument to info()"
+    },
+    {
+      "name": "something that is not a list is not named",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "f43b9bfd6d0ae9174ad6a88d3413ec74e7466c01bcb3d518d1597c1173c09af4",
+      "failedTest": "stops the game on a wrong list, a wrong pair or an argument to info()"
+    },
+    {
+      "name": "an empty list is allowed",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "21961a6969a63f52468d0c3585098f7f5a14432746af35fa5c15904656b3b3dc",
+      "failedTest": "stops the game on a wrong list, a wrong pair or an argument to info()"
+    },
+    {
+      "name": "a pair that is not bytes is not named",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "3687de4f1fb8968c995613045e4946886a0748a76f4e256f0286eaac8d7e3355",
+      "failedTest": "stops the game on a wrong list, a wrong pair or an argument to info()"
+    },
+    {
+      "name": "a pair that is too short is allowed",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "b41ad610215ea3de80e226afc15b74684d43d289ed1f263a2cafa950f498607d",
+      "failedTest": "stops the game on a wrong list, a wrong pair or an argument to info()"
+    },
+    {
+      "name": "a pair that is too long is allowed",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "98328a768f39e19aadc59e7e875b858310a476e5ce3e22506a162692743b1768",
+      "failedTest": "stops the game on a wrong list, a wrong pair or an argument to info()"
+    },
+    {
+      "name": "the wrong item of the list is named",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "3776bbbebe7eac79fe1bd7f9afe022f4e2ad20a0f4be0e16a122d3e1aa937f28",
+      "failedTest": "stops the game on a wrong list, a wrong pair or an argument to info()"
+    },
+    {
+      "name": "returned text is not named",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "5e88ba1f8d841e376f29d61db26604a005143a2fb1b57f6d4941d0c19d9d112a",
+      "failedTest": "stops the game when an answer is not bytes"
+    },
+    {
+      "name": "a returned number is not named",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "7853008ed89702a198c5dd5268f8c4322cd06905ed36b2357412baa7aa50474d",
+      "failedTest": "stops the game when an answer is not bytes"
+    },
+    {
+      "name": "a returned list is accepted",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "91425aed343d88768b4f3d14a3819fe8f24e6e424a65cd4c7a2af805ea3f7801",
+      "failedTest": "stops the game when an answer is not bytes"
+    },
+    {
+      "name": "a missing answer counts as an empty message",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "a928fe0839e6f3ca20b9c745a353ab9c07a39132b6ceb78d10fcd76b56ca2d0a",
+      "failedTest": "stops the game when an answer is not bytes"
+    },
+    {
+      "name": "the Encrypt-then-MAC explanation is lost",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "e92ae3140228dbebf1890482502de765e078116af7b91beef7dd4d6531f42a5d",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the refused pairs are reported wrongly",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "f37849d1cb0df2aaeaa282876e3a1c6c05333364d273e7c9fa019179c1de2b5f",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "an empty answer is not named",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "282c8bfc4bad832c4008945df3fc802da89f6d8d0e218f4de114cf82c4b4f498",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the attached padding is not explained",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "eb7799fdeba92f951507a738911b17700ab44a49fe99c9991b2542141cb132ad",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a wrong cut is not explained",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "1202acf7fecbd7bbfc2bacecbddfa88a0b8aa8b4ad87134c9d9b1c462e2e9305",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the second valid value is not explained",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "96a3a0d044ad7cc006f88eb5982d62601d8f4de0c6f25fa0707e03b128a0295a",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the pairs of a win are not counted",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "b8f92d1b1cc299add31fb47eb2aa1221020efde9f9a51abb219cb0cf38adbb79",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the length of the message is reported wrongly",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "f8c9f700b42eb89d36c95f41dd54671730e517e122759d4551f3091a1b9a61c6",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the record names the wrong exercise",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "a7135ec02f8e53f1c91c6b55544d22bf9f85302f46a8d2dfd73386fa1fd94224",
+      "failedTest": "records the answer, the secret message and what the server did"
+    },
+    {
+      "name": "the record hides the IV",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "346b38d1892c7af92a9a0e4fd376c796c02be513672aafd8b89dd1cf4a29f1aa",
+      "failedTest": "records the answer, the secret message and what the server did"
+    },
+    {
+      "name": "the record hides the ciphertext",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "1d063ce901bba791603ccef7919f4a10e85f255a7fdd672bb140ca1fa00e5e84",
+      "failedTest": "records the answer, the secret message and what the server did"
+    },
+    {
+      "name": "the record hides the answer",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "b9a561217ea3dad83e4584d566df39d834fccbbe8091f230a063fd88436b40fe",
+      "failedTest": "records the answer, the secret message and what the server did"
+    },
+    {
+      "name": "the record hides the secret message",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "0850a21efc5b73f821f4805138667683dea21086c160eba9d46f4c74a80fa728",
+      "failedTest": "records the answer, the secret message and what the server did"
+    },
+    {
+      "name": "the record miscounts the right bytes",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "05d54ab6431ee24fb6a9c4e04cb18e2ee5eb9e531565f2fffa3b262853a6519f",
+      "failedTest": "records the answer, the secret message and what the server did"
+    },
+    {
+      "name": "the record leaves out the refused pairs from the count",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "e1c4fcf82dd4e6f73d861395ea35a4efd0a03128b5d8c3989df1ff83e9527401",
+      "failedTest": "records the answer, the secret message and what the server did"
+    },
+    {
+      "name": "the record mixes up the two checks",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "9eadfba9dc808b4d9289aaad8e51e7bf708c1181683859ce686b07dfd3413d29",
+      "failedTest": "records the answer, the secret message and what the server did"
+    },
+    {
+      "name": "the record hides the refused pairs",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "b42cfe9ad02de17452c333263f9ef98f7d27a6abf25f424f26ce6b35728afea7",
+      "failedTest": "records the answer, the secret message and what the server did"
+    },
+    {
+      "name": "every call shows the line of the first one",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "f03ee56ae4bebf05283f8234321da8097041f089c220945b8c0d9bf801c17fe4",
+      "failedTest": "shows each call in one short line"
+    },
+    {
+      "name": "the last pair of a list is not shown",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "a3889cc79a79555504a2101ae6dba47191296df8333d24555f1125917a8f7745",
+      "failedTest": "shows each call in one short line"
+    },
+    {
+      "name": "the answers are numbered from 1",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "5ead6adc5766002e8f17f5fc64adda13aad5baf662363144138ed2fc40927da2",
+      "failedTest": "shows each call in one short line"
+    },
+    {
+      "name": "a list without any yes is shown as all yes",
+      "file": "src/challenge/padding-recovery.ts",
+      "artifactSha256": "72c3243ae84e9e47ca0cb0f3270256e923b678e614bc13bf869f9f992d0a9059",
+      "failedTest": "shows each call in one short line"
+    }
+  ],
+  "allKilled": true
+}

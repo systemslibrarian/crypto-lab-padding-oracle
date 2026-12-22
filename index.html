@@ -206,6 +206,7 @@
       <p class="cl-hero-why-text">Padding oracles have affected deployed systems including TLS and ASP.NET. They show why ciphertext must be authenticated before padded CBC is decrypted, and why AEAD is the default for new designs.</p>
     </aside>
   </header>
+  <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
 
   <!-- ─── Panel navigation (sticky) ────────────────────────────── -->
   <div class="tabs-sticky-bar">
@@ -239,6 +240,10 @@
               aria-controls="panel-6" id="tab-6">
         <span class="panel-tab__num" aria-hidden="true">6</span>
         <span class="panel-tab__label">Defenses</span>
+      </button>
+      <button class="panel-tab" role="tab" aria-selected="false" tabindex="-1"
+              aria-controls="panel-challenge" id="tab-challenge">
+        <span class="panel-tab__label">Challenge</span>
       </button>
     </div>
   </div>
@@ -954,6 +959,11 @@
         </section>
 
       </div>
+    </section>
+
+    <!-- Challenge: src/student-challenge.ts fills this panel the first time its tab opens. -->
+    <section class="panel challenge-shell" id="panel-challenge" role="tabpanel" aria-labelledby="tab-challenge" hidden>
+      <div id="challenge"></div>
     </section>
 
   </main>

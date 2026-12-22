@@ -11,8 +11,10 @@ import path from 'node:path';
 
 const PATTERN = 'src/**/*.test.ts';
 
+// The tests of the Python Challenge, in src/challenge, are Vitest files. `npm run test:unit` runs
+// them right after this script.
 const files = [];
-for await (const f of glob(PATTERN)) files.push(f);
+for await (const f of glob(PATTERN)) if (!f.split(path.sep).includes('challenge')) files.push(f);
 files.sort();
 if (files.length === 0) {
   console.error(`No test files match ${PATTERN}; failing rather than passing an empty suite.`);

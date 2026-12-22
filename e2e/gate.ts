@@ -224,7 +224,9 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // named failure naming the locator.
   page.setDefaultTimeout(20_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+  // Top frame only: init scripts also run in the Challenge's sandboxed Python frame, which has
+  // no storage, so touching localStorage there throws and would be reported as a page error.
+  await page.addInitScript((t) => { if (window.top === window) localStorage.setItem('theme', t); }, theme);
   /* Not page.goto: a suite that navigates and starts asserting cannot
    * tell this lab's server from anyone else's. See e2e/identity.ts. */
   await assertThisLab(page, '.');
@@ -262,6 +264,10 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
     'the [hidden] attribute must really hide a panel — a later `.panel { display }` rule beats it'
   ).toBe('none');
   await expect(page.locator('.panel-tab[aria-selected="true"]')).toHaveCount(1);
+  // Six exhibits and, last, the Python Challenge, which is empty until its tab is first opened.
+  await expect(page.locator('.panel-tab')).toHaveCount(PANELS.length + 1);
+  await expect(page.locator('#panel-challenge')).toBeHidden();
+  await expect(page.locator('#challenge')).toBeEmpty();
 
   // ── Everything that unlocks later ships locked ──────────────────────────
   for (const sel of LOCKED_CONTROLS) await expect(page.locator(sel)).toBeDisabled();
@@ -851,4 +857,24 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   // Back to where a reader started, with every exhibit behind it populated.
   await openPanel(page, 1);
   await scanAt('returned to panel 1 with every other exhibit populated');
+
+  // ── The Challenge, the last tab ──────────────────────────────────────────
+  // Scanned before Python has loaded, then with every folded part opened through its summary and
+  // a finished batch, and once more after a run that stopped on an error.
+  await page.locator('#tab-challenge').click();
+  await expect(page.locator('#panel-challenge')).toBeVisible();
+  await expect(page.locator('#tab-challenge')).toHaveAttribute('aria-selected', 'true');
+  for (const { panel } of PANELS) await expect(page.locator(panel)).toBeHidden();
+  await expect(page.locator('#student-code')).toBeVisible();
+  await scanAt('Challenge: the editor and the instructions before Python has loaded');
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scanAt('Challenge: a finished batch with every disclosure open');
+  await page.locator('#student-code').fill('def recover(oracle) -> bytes:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scanAt('Challenge: a run that stopped on an error');
 }

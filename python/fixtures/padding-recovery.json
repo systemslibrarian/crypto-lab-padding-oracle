@@ -1,0 +1,62 @@
+{
+  "source": "rfc3602: RFC 3602, section 4, cases 1 and 2 (AES-128-CBC without added padding). games: made for this kit with the OpenSSL command line. The keys and IVs are SHA-256 hashes of short labels, and the messages were chosen by hand.",
+  "computed_with": "OpenSSL 3.0.13 30 Jan 2024: openssl enc -aes-128-cbc for the ciphertexts, the exit code of openssl enc -d for every padding answer (256 values for each block), openssl dgst -mac HMAC for the tags. OpenSSL also reproduced both RFC 3602 cases.",
+  "rfc3602": {
+    "case_1": {
+      "key": "06a9214036b8a15b512e03d534120006",
+      "iv": "3dafba429d9eb430b422da802c9fac41",
+      "plaintext": "53696e676c6520626c6f636b206d7367",
+      "ciphertext": "e353779c1079aeb82708942dbe77181a"
+    },
+    "case_2": {
+      "key": "c286696d887c9aa0611bbb3e2025a45a",
+      "iv": "562e17996d093d28ddb3ba695a2e6f58",
+      "plaintext": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "ciphertext": "d296cd94c2cccf8a3a863028b5e1dc0a7586602d253cfff91b8266bea6d61ab1"
+    }
+  },
+  "games": {
+    "real_padding_comes_first": {
+      "aes_key": "9450d9e72560f7df794a60e91a5d2936",
+      "iv": "233ef046220c597d21c45016af0ba036",
+      "mac_key": "5ed5f87fd0ba0feef1149afde20cc49d204f85c4b9421ff0e55b1f3cfc7be2ce",
+      "message": "MEETATTHEXQDWHARF7PMBRNGMAPS22",
+      "ciphertext": "8b955480786b52408cab01d4084a1558ffcf299dae20b31ac6fdfe4b61059183",
+      "padding_bytes": 2,
+      "valid_last_bytes_block_1": [
+        101
+      ],
+      "valid_last_bytes_block_2": [
+        88,
+        91
+      ],
+      "last_byte_that_makes_01": 91,
+      "mac_tags": [
+        "2c7bc685c4434035a7f872b5f8017be51dcf5754a50f40b4ed9084e8d3ca8c72",
+        "844fecc2915523a0b35d270395dc8ea8d847b1fcf1b885c2cb0240d5db79afeb"
+      ]
+    },
+    "byte_01_comes_first": {
+      "aes_key": "6264d108d131e5ad1fe19036a42be21d",
+      "iv": "2a76953dfc7bdcb23461d3fe0ada3d9a",
+      "mac_key": "ecca18e9983b412f206b40fda12b1fe2bf96d0480c7d891432a98efb407d397e",
+      "message": "XPENTHEGATEAT9KQ25",
+      "ciphertext": "0a30323e0c95f2b6726fbfbdee49f02870461615a34b253fda9bd0015b3aee5d",
+      "padding_bytes": 14,
+      "valid_last_bytes_block_1": [
+        202
+      ],
+      "valid_last_bytes_block_2": [
+        39,
+        40
+      ],
+      "last_byte_that_makes_01": 39,
+      "mac_tags": [
+        "c6652d4f9e689087bf25e50be4ee2adb1ba51c8f62db62f7d3f2e6fb474cad2c",
+        "5bbbae3e851d8033b235f6d25968426eaac6df8cd1dca366e20a45259cda8af6"
+      ]
+    }
+  },
+  "solution_pairs": 8195,
+  "solution_pairs_why": "2 blocks x 16 bytes x 256 values, plus one check for the one valid last byte of block 1 and two checks for the two of block 2"
+}

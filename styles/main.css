@@ -1659,6 +1659,60 @@ a:hover { text-decoration: none; }
   color: var(--color-text-2);
 }
 
+/* ─── Student Challenge (the shared panel brings its own stylesheet) ─── */
+/* The callout stands between the hero and the tab bar, as wide as the hero's text. The body in
+   the selector keeps these rules ahead of the shared stylesheet. */
+body > .challenge-callout {
+  max-width: calc(1200px - 2 * var(--space-4));
+  width: calc(100% - 2 * var(--space-4));
+  margin: 0 auto 1.5rem;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background: color-mix(in oklab, var(--color-primary) 8%, var(--color-surface));
+}
+body > .challenge-callout a { font-weight: 700; color: var(--color-primary); }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--color-primary);
+  --student-accent-hover: var(--color-chip-text);
+  --student-accent-ink: var(--color-bg);
+  --student-bg: var(--color-bg);
+  --student-bg-raised: var(--color-surface-2);
+  --student-surface: var(--color-surface);
+  --student-surface-2: var(--color-surface-2);
+  --student-surface-3: var(--color-border);
+  --student-border: var(--color-border-2);
+  --student-border-strong: color-mix(in srgb, var(--color-control-border) 80%, var(--color-text));
+  --student-text: var(--color-text);
+  --student-text-dim: var(--color-text-2);
+  --student-text-muted: var(--color-text-2);
+  --student-neutral: var(--color-text-2);
+  --student-neutral-bg: var(--color-surface-2);
+  --student-ok: var(--color-valid-text);
+  --student-ok-bg: var(--color-valid-bg);
+  --student-ok-ink: var(--color-text);
+  --student-warning: var(--color-probing-text);
+  --student-warning-bg: var(--color-probing-bg);
+  --student-alarm: var(--color-invalid-text);
+  --student-alarm-bg: var(--color-invalid-bg);
+  --student-alarm-ink: var(--color-text);
+  --student-mono: var(--font-mono);
+  --student-display: var(--font-sans);
+  box-sizing: border-box;
+}
+/* A program must look exactly as it is typed: no box around each line, and no ligatures that draw
+   -> and == as one sign. */
+#challenge pre code { padding: 0; border: 0; background: none; }
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+/* The shared panel paints --student-surface. The tab panel around it takes the same colour. */
+#panel-challenge { background: var(--color-surface); }
+/* One game has more than 30 calls, so their list scrolls in its own box. */
+#challenge .student-transcript { max-height: min(32rem, 70vh); overflow-y: auto; }
+/* The sticky site header must not cover the panel's title when a link opens it. A #challenge link
+   scrolls to the tab panel, and a shared-program link scrolls to #challenge inside it. */
+.challenge-shell, #challenge { scroll-margin-top: 5rem; }
+
 #further-reading, #further-reading * { box-sizing: border-box; }
 #further-reading {
   width: calc(100% - 2rem);

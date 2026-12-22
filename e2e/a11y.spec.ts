@@ -21,8 +21,9 @@ import { NARROW, boot, driveAllStates, reportCollected, watchPageErrors } from '
 test.describe('WCAG gate', () => {
   // The full drive runs four real padding-oracle attacks per configuration —
   // tens of thousands of WebCrypto operations — and scans the whole document
-  // after each of ~25 steps.
-  test.slow();
+  // after each of ~25 steps. Then it opens the Challenge, loads Python and plays
+  // ten more games with it. On a busy machine that takes several minutes.
+  test.setTimeout(600_000);
 
   for (const theme of ['dark'] as const) {
     test(`${theme} theme, desktop width`, async ({ page }) => {

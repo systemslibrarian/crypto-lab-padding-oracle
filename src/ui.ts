@@ -77,7 +77,11 @@ function syncToggleButton(btn: HTMLButtonElement, dark: boolean): void {
 
 // ─── Panel navigation ─────────────────────────────────────────────────────────
 
-export function initPanelNav(): void {
+/** The Challenge link, two older names for it, and shared programs (#share=…) open the Challenge tab. */
+const CHALLENGE_HASHES = ['#challenge', '#student-adversary', '#attack-challenge'];
+
+/** `mountChallenge` runs once, the first time that the Challenge tab opens. */
+export function initPanelNav(mountChallenge: (mountPoint: HTMLElement) => void): void {
   const tabs = document.querySelectorAll<HTMLButtonElement>('.panel-tab');
   const panels = document.querySelectorAll<HTMLElement>('.panel');
 
@@ -115,8 +119,48 @@ export function initPanelNav(): void {
     announce(`Panel ${index + 1}: ${tabs[index]?.textContent?.trim() ?? ''}`);
   }
 
+  const challengeIndex = Array.from(tabs).findIndex((tab) => tab.id === 'tab-challenge');
+  const challenge = document.getElementById('challenge');
+  let challengeMounted = false;
+
+  /** Mounted once and never drawn again, so a student's program survives every change of tab. */
+  function openTab(index: number, byUser: boolean): void {
+    activateTab(index, byUser);
+    if (index !== challengeIndex || !challenge || challengeMounted) return;
+    challengeMounted = true;
+    mountChallenge(challenge);
+  }
+
+  const isShared = (): boolean => location.hash.startsWith('#share=');
+
+  /** Opening the Challenge by hand puts #challenge in the address, and any other tab takes it out. */
+  function openTabByHand(index: number): void {
+    const plain = `${location.pathname}${location.search}`;
+    if (index === challengeIndex) {
+      if (location.hash !== '#challenge') history.replaceState(null, '', `${plain}#challenge`);
+    } else if (isShared() || CHALLENGE_HASHES.includes(location.hash)) {
+      history.replaceState(null, '', plain);
+    }
+    openTab(index, true);
+  }
+
+  /** Open the Challenge when the address asks for it. The older names become #challenge. */
+  function openChallengeFromHash(): boolean {
+    const shared = isShared();
+    if (!shared && !CHALLENGE_HASHES.includes(location.hash)) return false;
+    if (!shared && location.hash !== '#challenge') {
+      history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+    }
+    openTab(challengeIndex, false);
+    const bar = tabs[challengeIndex]?.parentElement;
+    // The last tab can be outside the tab bar's visible part on a phone.
+    if (bar) bar.scrollLeft = bar.scrollWidth;
+    requestAnimationFrame(() => panels[challengeIndex]?.scrollIntoView({ block: 'start' }));
+    return true;
+  }
+
   tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => activateTab(i, true));
+    tab.addEventListener('click', () => openTabByHand(i));
     tab.addEventListener('keydown', (e) => {
       let next = i;
       if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
@@ -125,13 +169,14 @@ export function initPanelNav(): void {
       else if (e.key === 'End') next = tabs.length - 1;
       else return;
       e.preventDefault();
-      activateTab(next, true);
+      openTabByHand(next);
       tabs[next]?.focus();
     });
   });
 
   // Activate first panel on load. Not `byUser`: see activateTab.
-  activateTab(0, false);
+  if (!openChallengeFromHash()) activateTab(0, false);
+  window.addEventListener('hashchange', openChallengeFromHash);
 }
 
 // ─── Panel 1: CBC Mode and PKCS#7 Refresher ──────────────────────────────────

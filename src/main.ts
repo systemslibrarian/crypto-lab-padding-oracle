@@ -17,6 +17,7 @@ import {
   initP1PaddingCraft,
   initDefenseBench,
 } from './ui.ts';
+import { mountPaddingOracleChallenge } from './student-challenge.ts';
 
 /**
  * The live demos rely on the Web Crypto API (crypto.subtle), which browsers only
@@ -42,7 +43,7 @@ function warnIfCryptoUnavailable(): void {
 document.addEventListener('DOMContentLoaded', () => {
   warnIfCryptoUnavailable();
   initThemeToggle();
-  initPanelNav();
+  initPanelNav(mountPaddingOracleChallenge);
   initPanel1();
   initPanel2();
   initPanel3();

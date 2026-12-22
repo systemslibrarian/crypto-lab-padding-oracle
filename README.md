@@ -2,7 +2,7 @@
 
 ## What It Is
 
-`crypto-lab-padding-oracle` is a browser-based interactive demonstration of the **CBC padding oracle attack** (Vaudenay 2002) — a chosen-ciphertext attack that recovers the plaintext of CBC ciphertext accepted under the oracle's key, without recovering that key, using only observable padding validity. All cryptographic operations use the browser's native WebCrypto API: real AES-128-CBC encryption with PKCS#7 padding, real AES-256-GCM for the AEAD defense demo, and real padding validation on queries that reach CBC decryption; the Encrypt-then-MAC server rejects modified ciphertext before that check. The attack exploits CBC combined with observable padding behavior, not a weakness in AES itself.
+`crypto-lab-padding-oracle` is a browser-based interactive demonstration of the **CBC padding oracle attack** (Vaudenay 2002) — a chosen-ciphertext attack that recovers the plaintext of CBC ciphertext accepted under the oracle's key, without recovering that key, using only observable padding validity. All cryptographic operations use the browser's native WebCrypto API: real AES-128-CBC encryption with PKCS#7 padding, real AES-256-GCM for the AEAD defense demo, and real padding validation on queries that reach CBC decryption; the Encrypt-then-MAC server rejects modified ciphertext before that check. The attack exploits CBC combined with observable padding behavior, not a weakness in AES itself. In the **Challenge** tab, students write this attack themselves in Python and recover a new secret message in every game. The lab counts the oracle queries that their program sends.
 
 ## When to Use It
 
@@ -16,29 +16,79 @@
 
 **[systemslibrarian.github.io/crypto-lab-padding-oracle](https://systemslibrarian.github.io/crypto-lab-padding-oracle/)**
 
-The demo has six tabbed panels. Panels 2–4 let you encrypt bounded learner-provided plaintext with a random AES-128-CBC key, then run the padding oracle attack at adjustable speeds (slow/medium/fast) while watching byte-by-byte recovery on an interactive grid. The full-ciphertext panel caps input at 128 UTF-8 bytes so a browser exercise cannot turn into an unbounded WebCrypto workload. Panel 6 lets you encrypt with AES-256-GCM, tamper with the ciphertext, and see authenticated decryption reject without returning plaintext.
+The demo has six tabbed panels and, as the last tab, a Python Challenge. Panels 2–4 let you encrypt bounded learner-provided plaintext with a random AES-128-CBC key, then run the padding oracle attack at adjustable speeds (slow/medium/fast) while watching byte-by-byte recovery on an interactive grid. The full-ciphertext panel caps input at 128 UTF-8 bytes so a browser exercise cannot turn into an unbounded WebCrypto workload. Panel 6 lets you encrypt with AES-256-GCM, tamper with the ciphertext, and see authenticated decryption reject without returning plaintext.
 
-Four parts of the page are exercises rather than statements:
+Four parts of the six panels are exercises rather than statements:
 
 - **Panel 1 — craft the last padding byte.** Set up a ciphertext whose final block decrypts to a full padding block, choose what its last decrypted byte becomes (the page XORs the difference into `C[n−1][15]`, exactly as the attack does), and commit to *valid* or *invalid* before the real WebCrypto oracle answers. Your running score is kept.
 - **Panel 3 — you pick the target block.** The plaintext to recover is typed by the learner, with a live byte count, instead of being fixed in the source.
 - **Panel 6 — the same attack against three servers.** The identical `recoverBlock()` runs against a leaky server, a server that performs the same padding check but answers identically whatever it found, and an Encrypt-then-MAC server. The leaky one gives up its plaintext; against the other two the attack genuinely fails — it exhausts all 256 probes for a byte and stops. The table reports oracle queries, how many reached the padding check, and how many died at MAC verification, so "this defense works" is a counter rather than a caption.
 - **Panels 3 and 4 — graded recovery.** Both compare the recovered bytes against the plaintext the session actually encrypted and print a byte-for-byte match badge (or a mismatch), rather than echoing the input back.
 
-## Testing
+## Challenge: Write the Padding Oracle Attack in Python
+
+The [Challenge tab](https://systemslibrarian.github.io/crypto-lab-padding-oracle/#challenge) lets
+students write and run Python in the page. It is at intermediate level and has two exercises.
+
+| Exercise | The server | What its answer means |
+| --- | --- | --- |
+| Read a message from a server that leaks padding validity | the lab's leaky CBC server | True: the decrypted block ends in valid padding |
+| Run the same attack against Encrypt-then-MAC | the lab's server that checks a MAC (message authentication code) before it decrypts | False can also mean that the MAC check failed; the program from the first exercise should fail here |
+
+Every game makes a new message of 18 to 30 characters, a new AES-128 key and a new IV, and encrypts
+the message to two blocks. The program calls `oracle.info()`, which is free and allowed up to 8 times
+per game, and receives the IV and the ciphertext. It then sends pairs with `oracle.query(pairs)`. A
+pair is 32 bytes: the previous block, then the ciphertext block to decrypt. One call takes a list of
+up to 256 pairs and returns a list of True or False. A game allows 10,000 pairs in at most 1,000
+calls. The lab counts pairs, not calls, and shows the number with the result.
+
+A game is won only when the returned bytes are exactly the secret message, without its padding.
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval.
+Predicted from the padding rule, not from running the code:
+
+- The worked solution wins every game against the leaky server. It sends 8,195 pairs: 256 values for
+  each of 32 bytes, one more question for the last byte of block 1 and two more for block 2.
+- A program that takes the first valid value for the last byte, without a second question, wins half
+  of the games. In the last block two values are valid: the one that makes the last byte `01`, and
+  the one that leaves the real padding as it is. Which one comes first is a matter of chance.
+- The starter wins no game, and neither does a control that never sets the known bytes to the next
+  padding value.
+- Against Encrypt-then-MAC the same solution wins no game. The server refuses every changed pair
+  before it decrypts, so its answers do not depend on the message.
+
+An exception, a wrong return type, too many pairs or a timeout stops the run as an error and is never
+counted as a win. The result is about this lab's two small servers, not about any real server.
+
+Both servers are the ones the panels use, in `src/oracle.ts`. The rules of the game are in
+`src/challenge/padding-recovery.ts`. Python runs in the browser with Pyodide, which is served from
+this site and loaded only on the first run.
+
+**Python kit.** The panel links to `padding-oracle-python-kit.zip`, which plays the same games on
+your own computer. It needs Python 3.10 or newer and nothing else. Its source is in
+[`python/`](python/), with its own [README](python/README.md).
+
+## Build & Verify
 
 ```bash
-npm test          # node --test: the attack engine, plus the three server modes
+npm test          # Python kit (12 tests), attack engine and server modes (24), Challenge game (15)
 npm run type-check
-npm run test:a11y # Playwright: WCAG A/AA scan and the functional exhibit gates
+npm run build     # needs Python 3 for the kit's zip file
+npm run test:a11y # Playwright: WCAG A/AA scan, the functional exhibit gates and the Challenge
 npm run test:workflow
 npm run test:mutations
+npm run test:challenge-mutations # 75 deliberate mistakes in the rules of the Challenge
 ```
 
 `e2e/attack.spec.ts` drives the shipped page: recovered plaintext and the byte-for-byte badges,
 the oracle query counters, the AES-GCM rejection (and that the protected message never appears),
 the learner padding predictions, and the defense bench — including the two servers the attack must
 fail against.
+
+`e2e/challenge.spec.ts` runs the Challenge with real Python in the browser: the starter, the solution
+and the control, broken rules, endless loops, shared links, the Challenge tab, and the panel at three
+screen sizes. The expected values in `python/fixtures/padding-recovery.json` come from OpenSSL and
+from the published AES-128-CBC vectors in RFC 3602, section 4.
 
 ## What Can Go Wrong
 
