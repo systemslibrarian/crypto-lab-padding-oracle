@@ -1,6 +1,6 @@
 {
   "checkedUtc": "2026-12-21T14:21:03.015718+00:00",
-  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions, secure-implementation standards, and the research and attack papers in Further reading. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
       "catalogId": "CL11485",
@@ -52,6 +52,66 @@
       "catalogRowAtCheck": 35039,
       "citation": "Morris Dworkin. Recommendation for Block Cipher Modes of Operation: Methods and Techniques. NIST SP 800-38A, 2001.",
       "editionNote": "Cites the December 2001 final publication. The publisher’s December 2026 initial public draft of Revision 1 is a separate edition; this DOI is not assigned to that draft."
+    },
+    {
+      "catalogId": "CL18840",
+      "doi": "10.1007/3-540-46035-7_35",
+      "title": "Security Flaws Induced by CBC Padding — Applications to SSL, IPSEC, WTLS...",
+      "authors": [
+        "Serge Vaudenay"
+      ],
+      "year": "2002",
+      "venue": "Advances in Cryptology — EUROCRYPT 2002",
+      "publisher": "Springer Science+Business Media",
+      "citation": "Serge Vaudenay. Security Flaws Induced by CBC Padding — Applications to SSL, IPSEC, WTLS... Advances in Cryptology (EUROCRYPT), LNCS 2332, 2002.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-46035-7_35",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "CL18460",
+      "doi": "10.1109/sp.2013.42",
+      "title": "Lucky Thirteen: Breaking the TLS and DTLS Record Protocols",
+      "authors": [
+        "Nadhem J. AlFardan",
+        "Kenneth G. Paterson"
+      ],
+      "year": "2013",
+      "venue": "2013 IEEE Symposium on Security and Privacy",
+      "publisher": "IEEE Computer Society",
+      "citation": "Nadhem J. AlFardan and Kenneth G. Paterson. Lucky Thirteen: Breaking the TLS and DTLS Record Protocols. IEEE Symposium on Security and Privacy, 2013.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp.2013.42",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "CL832",
+      "doi": "10.1145/3243734.3243775",
+      "title": "Pseudo Constant Time Implementations of TLS Are Only Pseudo Secure",
+      "authors": [
+        "Eyal Ronen",
+        "Kenneth G. Paterson",
+        "Adi Shamir"
+      ],
+      "year": "2018",
+      "venue": "Proceedings of the 2018 ACM SIGSAC Conference on Computer and Communications Security",
+      "publisher": "Association for Computing Machinery",
+      "citation": "Eyal Ronen, Kenneth G. Paterson and Adi Shamir. Pseudo Constant Time Implementations of TLS Are Only Pseudo Secure. ACM Conference on Computer and Communications Security (CCS), 2018.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3243734.3243775",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "CL615",
+      "doi": "10.1007/3-540-44448-3_41",
+      "title": "Authenticated Encryption: Relations among Notions and Analysis of the Generic Composition Paradigm",
+      "authors": [
+        "Mihir Bellare",
+        "Chanathip Namprempre"
+      ],
+      "year": "2000",
+      "venue": "Advances in Cryptology — ASIACRYPT 2000",
+      "publisher": "Springer Science+Business Media",
+      "citation": "Mihir Bellare and Chanathip Namprempre. Authenticated Encryption: Relations among Notions and Analysis of the Generic Composition Paradigm. Advances in Cryptology (ASIACRYPT), 2000.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-44448-3_41",
+      "checkedUtc": "2026-12-23"
     }
   ]
 }

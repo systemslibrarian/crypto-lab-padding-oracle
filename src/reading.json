@@ -1,5 +1,37 @@
 [
   {
+    "label": "Padding-oracle attack on CBC",
+    "citation": "Serge Vaudenay. Security Flaws Induced by CBC Padding — Applications to SSL, IPSEC, WTLS... Advances in Cryptology (EUROCRYPT), LNCS 2332, 2002.",
+    "doi": "10.1007/3-540-46035-7_35",
+    "catalogId": "CL18840",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that a receiver which reveals whether a chosen CBC ciphertext decrypts to valid padding allows an efficient side-channel attack, with applications to SSL/TLS, IPsec and WTLS; it is the attack of Panels 1 to 4 and of the Challenge."
+  },
+  {
+    "label": "Lucky Thirteen timing attack",
+    "citation": "Nadhem J. AlFardan and Kenneth G. Paterson. Lucky Thirteen: Breaking the TLS and DTLS Record Protocols. IEEE Symposium on Security and Privacy, 2013.",
+    "doi": "10.1109/sp.2013.42",
+    "catalogId": "CL18460",
+    "checkedUtc": "2026-12-23",
+    "note": "Recovers plaintext from TLS and DTLS records, in OpenSSL and other implementations, through a delicate timing analysis of decryption processing: the timing padding oracle in Panel 5 and the reason for the limitation on Defense 2 in Panel 6."
+  },
+  {
+    "label": "Attacks on Lucky Thirteen countermeasures",
+    "citation": "Eyal Ronen, Kenneth G. Paterson and Adi Shamir. Pseudo Constant Time Implementations of TLS Are Only Pseudo Secure. ACM Conference on Computer and Communications Security (CCS), 2018.",
+    "doi": "10.1145/3243734.3243775",
+    "catalogId": "CL832",
+    "checkedUtc": "2026-12-23",
+    "note": "Uses cache-timing attacks to recover most of the plaintext from four patched TLS libraries whose Lucky Thirteen countermeasures were only pseudo constant time, the gap that Defense 2 in Panel 6 warns about."
+  },
+  {
+    "label": "Encrypt-then-MAC analysis",
+    "citation": "Mihir Bellare and Chanathip Namprempre. Authenticated Encryption: Relations among Notions and Analysis of the Generic Composition Paradigm. Advances in Cryptology (ASIACRYPT), 2000.",
+    "doi": "10.1007/3-540-44448-3_41",
+    "catalogId": "CL615",
+    "checkedUtc": "2026-12-23",
+    "note": "Compares notions of authenticated encryption, ciphertext integrity among them, and analyzes the generic ways of combining an encryption scheme with a MAC, including Encrypt-then-MAC: the order used by the server that stops the attack in Panel 6 and in the second exercise of the Challenge."
+  },
+  {
     "label": "AES specification",
     "citation": "National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023.",
     "doi": "10.6028/NIST.FIPS.197-upd1",
