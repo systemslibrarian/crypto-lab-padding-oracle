@@ -198,9 +198,12 @@ a {
 }
 a:hover { text-decoration: none; }
 
-/* ─── Header / hero ──────────────────────────────────────────────── */
-.cl-hero { max-width: 1200px; margin-left: auto; margin-right: auto; padding: 0 var(--space-4); }
+/* ─── Page column ────────────────────────────────────────────────── */
+/* The layout every lab shares: hero, Challenge callout, numbered exhibit strip, exhibits, then
+   Further reading, Related demos and the verse, all in this one content column. */
+.page-column { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-4); }
 
+/* ─── Header / hero ──────────────────────────────────────────────── */
 .cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) auto 1.5rem;}
 .cl-hero-main{flex:1 1 22rem;min-width:min(100%,20rem);}
 .cl-hero-title{margin:0;font-size:clamp(1.6rem,3.8vw,2.7rem);font-weight:700;line-height:1.1;letter-spacing:.01em;color:var(--color-text);}
@@ -247,98 +250,84 @@ a:hover { text-decoration: none; }
   border-color: var(--color-primary);
 }
 
-/* ─── Sticky tab bar ────────────────────────────────────────────── */
-.tabs-sticky-bar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: var(--color-bg-2);
-  border-bottom: 1px solid var(--color-border);
-}
-
-/* ─── Panel tabs ─────────────────────────────────────────────────── */
-.panel-tabs-wrapper {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: var(--space-4) var(--space-4) 0;
-  display: flex;
-  gap: var(--space-1);
-  /* Single row that scrolls horizontally on narrow screens — keeps every tab
-     label visible (hiding labels would leave tabs with no accessible name). */
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-  scroll-padding-inline: var(--space-4);
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-border-2) transparent;
-}
-.panel-tabs-wrapper::-webkit-scrollbar { height: 6px; }
-.panel-tabs-wrapper::-webkit-scrollbar-thumb {
-  background: var(--color-border-2);
-  border-radius: 99px;
-}
-
-.panel-tab {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  flex-shrink: 0;
-  background: var(--color-surface);
-  color: var(--color-text-2);
-  /* --color-control-border, not --color-border. An unselected tab's fill is
-     within 1.1:1 of the sticky bar behind it, so the border is the only thing
-     that delineates it, and --color-border measured 1.41:1 dark / 1.27:1 light
-     against --color-bg-2 — under the 3:1 SC 1.4.11 asks of a control boundary.
-     --color-control-border measures 4.07:1 dark / 3.40:1 light on the same
-     surface. (--color-border stays right for surface dividers, which have no
-     such floor.) */
+/* ─── Exhibit strip ──────────────────────────────────────────────── */
+/* The tab list is the strip: one row of equal cells on a desktop, a grid of three or two columns on a
+   phone, never sideways scrolling. The tabs keep the class panel-tab, which src/ui.ts and the tests
+   use to find them. Colours map to this lab's variables: --surface is --color-surface, --text-dim is
+   --color-text-2 and the accent is --color-primary. */
+.exhibit-strip { margin: 1.25rem 0; }
+.exhibit-strip > ol,
+.exhibit-strip[role="tablist"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--color-control-border);
   border: 1px solid var(--color-control-border);
-  border-bottom: none;
-  border-radius: var(--radius-md) var(--radius-md) 0 0;
-  padding: var(--space-2) var(--space-4);
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-  min-height: var(--tap-min);
-  white-space: nowrap;
-  transition: background 0.15s, color 0.15s;
+  border-radius: 8px;
+  overflow: hidden;
 }
-.panel-tab:hover {
-  background: var(--color-surface-2);
+.exhibit-strip-item {
+  display: block;
+  min-height: 3.25rem;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: var(--color-surface);
   color: var(--color-text);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
 }
-.panel-tab[aria-selected="true"] {
-  background: var(--color-bg-3);
-  color: var(--color-primary);
-  border-color: var(--color-primary);
-  border-bottom: 1px solid var(--color-bg-3);
-  position: relative;
-  z-index: 1;
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--color-text-2); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
+.exhibit-strip-item[aria-selected="true"],
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--color-primary); }
+.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--color-primary); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol,
+  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-
-.panel-tab__num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px; height: 22px;
-  background: var(--color-border);
-  border-radius: 50%;
-  font-size: 0.75rem;
-  font-weight: 700;
-  flex-shrink: 0;
+@media (max-width: 480px) {
+  .exhibit-strip > ol,
+  .exhibit-strip[role="tablist"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.panel-tab[aria-selected="true"] .panel-tab__num {
-  background: var(--color-primary-strong);
-  color: #fff;
+/* This lab's strip is the tab list itself, so it keeps the strip's outer margin, and its tabs are
+   <button>s. A cell here is square (the global :focus-visible rule would round it), starts its number
+   at the top, and paints its own left edge as the line between columns: the column gap closes up and
+   the cell overlaps the line it draws. In --color-border those lines would measure 1.55:1 against the
+   page; in --color-control-border the non-text contrast gate in e2e/nontext.ts finds every cell's
+   boundary at 3:1 or more (4.47:1 against the page, 3.84:1 between a cell and the lines). */
+.exhibit-strip[role="tablist"] { column-gap: 0; margin: 1.25rem 0; }
+.exhibit-strip-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  margin-left: -1px;
+  border-left: 1px solid var(--color-control-border);
+  border-radius: 0;
+}
+/* Seven tabs leave a short last row on a phone: the last cell takes the rest of its row instead of
+   leaving empty cells. */
+@media (max-width: 760px) {
+  .exhibit-strip[role="tablist"] > :last-child:nth-child(3n+1) { grid-column: 1 / -1; }
+  .exhibit-strip[role="tablist"] > :last-child:nth-child(3n+2) { grid-column: span 2; }
+}
+@media (max-width: 480px) {
+  .exhibit-strip[role="tablist"] > :last-child:nth-child(n) { grid-column: auto; }
+  .exhibit-strip[role="tablist"] > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
 /* ─── Panels ─────────────────────────────────────────────────────── */
 .site-main {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: var(--space-4) var(--space-4) var(--space-12);
-  /* Keep targets clear of the sticky tab bar when jumped to via skip link / anchor. */
+  /* Keep targets clear of the sticky top bar when jumped to via skip link / anchor. */
   scroll-margin-top: 72px;
 }
 
@@ -1510,29 +1499,7 @@ a:hover { text-decoration: none; }
   background: var(--color-primary-dim);
 }
 
-/* ─── Footer ─────────────────────────────────────────────────────── */
-.site-footer {
-  border-top: 1px solid var(--color-border);
-  background: var(--color-bg-2);
-  padding: var(--space-6) var(--space-4);
-  margin-top: var(--space-8);
-}
-.site-footer__inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-4);
-  text-align: center;
-}
-.site-footer__links {
-  display: flex;
-  gap: var(--space-3);
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-}
+/* ─── Source link, above the verse in the scripture footer ───────── */
 .github-badge {
   display: inline-flex;
   align-items: center;
@@ -1548,13 +1515,6 @@ a:hover { text-decoration: none; }
   transition: border-color 0.15s;
 }
 .github-badge:hover { border-color: var(--color-text-2); }
-.site-footer__verse {
-  font-size: 0.875rem;
-  color: var(--color-text-3);
-  font-style: italic;
-  max-width: 500px;
-}
-.site-footer__verse cite { color: var(--color-text-3); }
 
 /* ─── Error state ────────────────────────────────────────────────── */
 .error {
@@ -1568,12 +1528,6 @@ a:hover { text-decoration: none; }
 
 /* ─── Mobile-first responsive overrides ──────────────────────────── */
 @media (max-width: 480px) {
-  .panel-tabs-wrapper { gap: 2px; }
-  .panel-tab { padding: var(--space-2) var(--space-3); font-size: 0.8125rem; }
-  /* Labels stay visible (they are the tab's accessible name); the bar scrolls
-     horizontally instead. The number bubble is dropped to save width. */
-  .panel-tab__num { display: none; }
-
   .panel { padding: var(--space-4); }
 
   .exploit-card__details {
@@ -1588,10 +1542,6 @@ a:hover { text-decoration: none; }
     align-items: flex-start;
   }
   .hex-label { min-width: 70px; padding-top: var(--space-2); }
-}
-
-@media (min-width: 768px) {
-  .panel-tab__num { display: inline-flex; }
 }
 
 /* ─── Reduced motion ─────────────────────────────────────────────── */
@@ -1612,7 +1562,7 @@ a:hover { text-decoration: none; }
     outline: 3px solid Highlight;
     outline-offset: 2px;
   }
-  .panel-tab[aria-selected="true"] {
+  .exhibit-strip-item[aria-selected="true"] {
     outline: 2px solid Highlight;
     outline-offset: -2px;
   }
@@ -1660,18 +1610,16 @@ a:hover { text-decoration: none; }
 }
 
 /* ─── Student Challenge (the shared panel brings its own stylesheet) ─── */
-/* The callout stands between the hero and the tab bar, as wide as the hero's text. The body in
-   the selector keeps these rules ahead of the shared stylesheet. */
-body > .challenge-callout {
-  max-width: calc(1200px - 2 * var(--space-4));
-  width: calc(100% - 2 * var(--space-4));
-  margin: 0 auto 1.5rem;
+/* The callout stands between the hero and the exhibit strip, as wide as the column. The
+   .page-column in the selector keeps these rules ahead of the shared stylesheet. */
+.page-column > .challenge-callout {
+  margin: 0 0 1.5rem;
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--color-primary);
   border-radius: var(--radius-md);
   background: color-mix(in oklab, var(--color-primary) 8%, var(--color-surface));
 }
-body > .challenge-callout a { font-weight: 700; color: var(--color-primary); }
+.page-column > .challenge-callout a { font-weight: 700; color: var(--color-primary); }
 #challenge {
   /* The shared panel reads these names. They point at this lab's own colours. */
   /* The shared stylesheet draws the frames of the two badges with --accent, which this lab does not define. */
@@ -1715,19 +1663,36 @@ body > .challenge-callout a { font-weight: 700; color: var(--color-primary); }
    scrolls to the tab panel, and a shared-program link scrolls to #challenge inside it. */
 .challenge-shell, #challenge { scroll-margin-top: 5rem; }
 
-#further-reading, #further-reading * { box-sizing: border-box; }
+/* ─── The end of the page: Further reading, Related demos, the verse last ─── */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
 #further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--color-surface);
-  color: var(--color-text);
-  overflow-wrap: anywhere;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; list-style: disc; }
-#further-reading li + li { margin-top: 0.9rem; }
-#further-reading a { color: var(--color-accent-text); text-decoration: underline; text-underline-offset: 0.12em; }
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--color-text-2); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--color-primary); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--color-border); color: var(--color-text-2); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}

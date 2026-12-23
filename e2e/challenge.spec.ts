@@ -144,7 +144,8 @@ test.describe('Python Challenge, the tab', () => {
   test('Challenge is the last tab, a change of tab keeps the program, and the address follows the tab', async ({ page }) => {
     await page.goto('.');
     await expect(page.getByRole('tab')).toHaveCount(7);
-    await expect(page.getByRole('tab').last()).toHaveText('Challenge');
+    // The exhibit strip numbers every tab, the Challenge too; its name stays "Challenge" (the number is aria-hidden).
+    await expect(page.getByRole('tab').last()).toHaveText('07 Challenge');
     await expect(page.locator('#challenge')).toBeEmpty();
     await challengeTab(page).click();
     await expect(page).toHaveURL(/#challenge$/);

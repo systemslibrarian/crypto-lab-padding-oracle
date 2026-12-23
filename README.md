@@ -115,13 +115,6 @@ npm ci
 npm run dev
 ```
 
-## Related Demos
-
-- [crypto-lab-aes-modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/) — CBC, CTR, and GCM modes with a padding-oracle panel included.
-- [crypto-lab-timing-oracle](https://systemslibrarian.github.io/crypto-lab-timing-oracle/) — timing-attack oracles, companion to Lucky Thirteen.
-- [crypto-lab-nonce-guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/) — AES-GCM nonce reuse and the AES-GCM-SIV defense.
-- [crypto-lab-shadow-vault](https://systemslibrarian.github.io/crypto-lab-shadow-vault/) — ChaCha20-Poly1305 AEAD in depth.
-
 ## Citations
 
 - **Vaudenay, S. (2002).** Security Flaws Induced by CBC Padding — Applications to SSL, IPSEC, WTLS. *EUROCRYPT 2002, LNCS 2332, pp. 534-545.* [PDF](https://www.iacr.org/archive/eurocrypt2002/23320530/cbc02_e02d.pdf)
@@ -132,15 +125,11 @@ npm run dev
 - **Microsoft.** [Timing vulnerabilities with CBC-mode symmetric decryption using padding](https://learn.microsoft.com/en-us/dotnet/standard/security/vulnerabilities-cbc-mode).
 - **Rescorla, E. (2026).** [TLS 1.3, RFC 9846](https://www.rfc-editor.org/info/rfc9846/) (obsoletes RFC 8446).
 
----
-
-*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
 
 - **Padding-oracle attack on CBC.** Serge Vaudenay. Security Flaws Induced by CBC Padding — Applications to SSL, IPSEC, WTLS... Advances in Cryptology (EUROCRYPT), LNCS 2332, 2002. [doi:10.1007/3-540-46035-7_35](https://doi.org/10.1007/3-540-46035-7_35). Shows that a receiver which reveals whether a chosen CBC ciphertext decrypts to valid padding allows an efficient side-channel attack, with applications to SSL/TLS, IPsec and WTLS; it is the attack of Panels 1 to 4 and of the Challenge.
 - **Lucky Thirteen timing attack.** Nadhem J. AlFardan and Kenneth G. Paterson. Lucky Thirteen: Breaking the TLS and DTLS Record Protocols. IEEE Symposium on Security and Privacy, 2013. [doi:10.1109/sp.2013.42](https://doi.org/10.1109/sp.2013.42). Recovers plaintext from TLS and DTLS records, in OpenSSL and other implementations, through a delicate timing analysis of decryption processing: the timing padding oracle in Panel 5 and the reason for the limitation on Defense 2 in Panel 6.
@@ -151,4 +140,21 @@ npm run dev
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/)
+- [Timing Oracle](https://systemslibrarian.github.io/crypto-lab-timing-oracle/)
+- [Nonce Guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/)
+- [Shadow Vault](https://systemslibrarian.github.io/crypto-lab-shadow-vault/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+---
+
+*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

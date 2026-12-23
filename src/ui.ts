@@ -100,8 +100,10 @@ export function initPanelNav(mountChallenge: (mountPoint: HTMLElement) => void):
    * The same argument applies to `announce()`: a live-region message fired at
    * mount is spoken to a screen-reader user who has not done anything yet.
    *
-   * Both are wanted when the reader really did switch tabs — a click or an arrow
-   * key has already set the starting point to that tab — so both are kept there.
+   * The announcement is wanted when the reader really did switch tabs — a click
+   * or an arrow key has already set the starting point to that tab — so it is
+   * kept there. The one scroll a tab makes, a click bringing its panel up, lives
+   * in the click handler below and so never runs at mount.
    */
   function activateTab(index: number, byUser: boolean): void {
     tabs.forEach((tab, i) => {
@@ -114,9 +116,9 @@ export function initPanelNav(mountChallenge: (mountPoint: HTMLElement) => void):
       if (i === index) panel.setAttribute('tabindex', '-1');
     });
     if (!byUser) return;
-    // Keep the active tab fully visible in the horizontally-scrolling bar (mobile).
-    tabs[index]?.scrollIntoView({ block: 'nearest', inline: 'center' });
-    announce(`Panel ${index + 1}: ${tabs[index]?.textContent?.trim() ?? ''}`);
+    // The label alone: the strip number in front of it is decoration.
+    const label = tabs[index]?.querySelector('.panel-tab__label') ?? tabs[index];
+    announce(`Panel ${index + 1}: ${label?.textContent?.trim() ?? ''}`);
   }
 
   const challengeIndex = Array.from(tabs).findIndex((tab) => tab.id === 'tab-challenge');
@@ -152,15 +154,16 @@ export function initPanelNav(mountChallenge: (mountPoint: HTMLElement) => void):
       history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
     }
     openTab(challengeIndex, false);
-    const bar = tabs[challengeIndex]?.parentElement;
-    // The last tab can be outside the tab bar's visible part on a phone.
-    if (bar) bar.scrollLeft = bar.scrollWidth;
     requestAnimationFrame(() => panels[challengeIndex]?.scrollIntoView({ block: 'start' }));
     return true;
   }
 
   tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => openTabByHand(i));
+    // A click also brings the panel's top to just under the sticky top bar (its scroll-margin-top).
+    tab.addEventListener('click', () => {
+      openTabByHand(i);
+      panels[i]?.scrollIntoView({ block: 'start' });
+    });
     tab.addEventListener('keydown', (e) => {
       let next = i;
       if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;

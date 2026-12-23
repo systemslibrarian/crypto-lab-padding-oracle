@@ -194,6 +194,9 @@
   <!-- Screen reader live announcement region -->
   <div id="aria-announcer" role="status" aria-live="polite" aria-atomic="true" class="sr-only"></div>
 
+  <!-- The page layout every lab shares: hero, Challenge callout, numbered exhibit strip, exhibits, then
+       Further reading, Related demos and the verse, all in one content column. -->
+  <div class="page-column">
   <!-- ═══════════════════════════════════════════════════════ HEADER -->
   <header class="cl-hero">
     <div class="cl-hero-main">
@@ -208,44 +211,43 @@
   </header>
   <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
 
-  <!-- ─── Panel navigation (sticky) ────────────────────────────── -->
-  <div class="tabs-sticky-bar">
-    <div class="panel-tabs-wrapper" role="tablist" aria-label="Demo panels">
-      <button class="panel-tab" role="tab" aria-selected="true" tabindex="0"
-              aria-controls="panel-1" id="tab-1">
-        <span class="panel-tab__num" aria-hidden="true">1</span>
-        <span class="panel-tab__label">CBC &amp; Padding</span>
-      </button>
-      <button class="panel-tab" role="tab" aria-selected="false" tabindex="-1"
-              aria-controls="panel-2" id="tab-2">
-        <span class="panel-tab__num" aria-hidden="true">2</span>
-        <span class="panel-tab__label">Byte-by-Byte</span>
-      </button>
-      <button class="panel-tab" role="tab" aria-selected="false" tabindex="-1"
-              aria-controls="panel-3" id="tab-3">
-        <span class="panel-tab__num" aria-hidden="true">3</span>
-        <span class="panel-tab__label">Full Block</span>
-      </button>
-      <button class="panel-tab" role="tab" aria-selected="false" tabindex="-1"
-              aria-controls="panel-4" id="tab-4">
-        <span class="panel-tab__num" aria-hidden="true">4</span>
-        <span class="panel-tab__label">Full Decryption</span>
-      </button>
-      <button class="panel-tab" role="tab" aria-selected="false" tabindex="-1"
-              aria-controls="panel-5" id="tab-5">
-        <span class="panel-tab__num" aria-hidden="true">5</span>
-        <span class="panel-tab__label">Hall of Fame</span>
-      </button>
-      <button class="panel-tab" role="tab" aria-selected="false" tabindex="-1"
-              aria-controls="panel-6" id="tab-6">
-        <span class="panel-tab__num" aria-hidden="true">6</span>
-        <span class="panel-tab__label">Defenses</span>
-      </button>
-      <button class="panel-tab" role="tab" aria-selected="false" tabindex="-1"
-              aria-controls="panel-challenge" id="tab-challenge">
-        <span class="panel-tab__label">Challenge</span>
-      </button>
-    </div>
+  <!-- ─── Exhibit strip: one tab per exhibit, the Challenge last ─── -->
+  <div class="exhibit-strip" role="tablist" aria-label="Demo panels">
+    <button class="panel-tab exhibit-strip-item" role="tab" aria-selected="true" tabindex="0"
+            aria-controls="panel-1" id="tab-1">
+      <span class="exhibit-strip-num" aria-hidden="true">01</span>
+      <span class="panel-tab__label">CBC &amp; Padding</span>
+    </button>
+    <button class="panel-tab exhibit-strip-item" role="tab" aria-selected="false" tabindex="-1"
+            aria-controls="panel-2" id="tab-2">
+      <span class="exhibit-strip-num" aria-hidden="true">02</span>
+      <span class="panel-tab__label">Byte-by-Byte</span>
+    </button>
+    <button class="panel-tab exhibit-strip-item" role="tab" aria-selected="false" tabindex="-1"
+            aria-controls="panel-3" id="tab-3">
+      <span class="exhibit-strip-num" aria-hidden="true">03</span>
+      <span class="panel-tab__label">Full Block</span>
+    </button>
+    <button class="panel-tab exhibit-strip-item" role="tab" aria-selected="false" tabindex="-1"
+            aria-controls="panel-4" id="tab-4">
+      <span class="exhibit-strip-num" aria-hidden="true">04</span>
+      <span class="panel-tab__label">Full Decryption</span>
+    </button>
+    <button class="panel-tab exhibit-strip-item" role="tab" aria-selected="false" tabindex="-1"
+            aria-controls="panel-5" id="tab-5">
+      <span class="exhibit-strip-num" aria-hidden="true">05</span>
+      <span class="panel-tab__label">Hall of Fame</span>
+    </button>
+    <button class="panel-tab exhibit-strip-item" role="tab" aria-selected="false" tabindex="-1"
+            aria-controls="panel-6" id="tab-6">
+      <span class="exhibit-strip-num" aria-hidden="true">06</span>
+      <span class="panel-tab__label">Defenses</span>
+    </button>
+    <button class="panel-tab exhibit-strip-item" role="tab" aria-selected="false" tabindex="-1"
+            aria-controls="panel-challenge" id="tab-challenge">
+      <span class="exhibit-strip-num" aria-hidden="true">07</span>
+      <span class="panel-tab__label">Challenge</span>
+    </button>
   </div>
 
   <!-- ═══════════════════════════════════════════════════════ MAIN -->
@@ -968,13 +970,12 @@
 
   </main>
 
-  <!-- ═══════════════════════════════════════════════════════ FOOTER -->
   <!-- BEGIN GENERATED FURTHER READING -->
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>The papers behind this lab: the attacks it demonstrates, the defense its Challenge tests, and the specifications it follows.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
       <li><strong>Padding-oracle attack on CBC.</strong> Serge Vaudenay. Security Flaws Induced by CBC Padding — Applications to SSL, IPSEC, WTLS... Advances in Cryptology (EUROCRYPT), LNCS 2332, 2002. <a href="https://doi.org/10.1007/3-540-46035-7_35" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-46035-7_35</a>. Shows that a receiver which reveals whether a chosen CBC ciphertext decrypts to valid padding allows an efficient side-channel attack, with applications to SSL/TLS, IPsec and WTLS; it is the attack of Panels 1 to 4 and of the Challenge.</li>
       <li><strong>Lucky Thirteen timing attack.</strong> Nadhem J. AlFardan and Kenneth G. Paterson. Lucky Thirteen: Breaking the TLS and DTLS Record Protocols. IEEE Symposium on Security and Privacy, 2013. <a href="https://doi.org/10.1109/sp.2013.42" target="_blank" rel="noopener noreferrer">doi:10.1109/sp.2013.42</a>. Recovers plaintext from TLS and DTLS records, in OpenSSL and other implementations, through a delicate timing analysis of decryption processing: the timing padding oracle in Panel 5 and the reason for the limitation on Defense 2 in Panel 6.</li>
       <li><strong>Attacks on Lucky Thirteen countermeasures.</strong> Eyal Ronen, Kenneth G. Paterson and Adi Shamir. Pseudo Constant Time Implementations of TLS Are Only Pseudo Secure. ACM Conference on Computer and Communications Security (CCS), 2018. <a href="https://doi.org/10.1145/3243734.3243775" target="_blank" rel="noopener noreferrer">doi:10.1145/3243734.3243775</a>. Uses cache-timing attacks to recover most of the plaintext from four patched TLS libraries whose Lucky Thirteen countermeasures were only pseudo constant time, the gap that Defense 2 in Panel 6 warns about.</li>
@@ -985,33 +986,35 @@
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+  <!-- BEGIN GENERATED RELATED DEMOS -->
 
-<footer class="site-footer" role="contentinfo">
-    <div class="site-footer__inner">
-      <div class="site-footer__links">
-        <a href="https://github.com/systemslibrarian/crypto-lab-padding-oracle"
-           class="github-badge"
-           target="_blank" rel="noopener noreferrer"
-           aria-label="View source on GitHub (opens in new tab)">
-          <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
-          </svg>
-          <span>GitHub</span>
-        </a>
-      </div>
-      <p class="site-footer__related">
-        Related demos:
-        <a href="https://systemslibrarian.github.io/crypto-lab-aes-modes/" target="_blank" rel="noopener noreferrer">crypto-lab-aes-modes</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-timing-oracle/" target="_blank" rel="noopener noreferrer">crypto-lab-timing-oracle</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-nonce-guard/" target="_blank" rel="noopener noreferrer">crypto-lab-nonce-guard</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-shadow-vault/" target="_blank" rel="noopener noreferrer">crypto-lab-shadow-vault</a>
-      </p>
-      <p class="site-footer__verse">
-        "So whether you eat or drink or whatever you do, do it all for the glory of God."
-        <cite>— 1 Corinthians 10:31</cite>
-      </p>
-    </div>
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-aes-modes/">AES Modes</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-timing-oracle/">Timing Oracle</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-nonce-guard/">Nonce Guard</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-shadow-vault/">Shadow Vault</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+  <!-- The source link stands above the verse, and the verse is the last thing on the page. -->
+  <footer class="scripture-footer">
+    <p class="footer-links">
+      <a href="https://github.com/systemslibrarian/crypto-lab-padding-oracle"
+         class="github-badge"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="View source on GitHub (opens in new tab)">
+        <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+        </svg>
+        <span>GitHub</span>
+      </a>
+    </p>
+    <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
   </footer>
+  </div>
 
   <script type="module" src="/src/main.ts"></script>
 </body>
