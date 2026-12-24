@@ -71,7 +71,7 @@ your own computer. It needs Python 3.10 or newer and nothing else. Its source is
 ## Build & Verify
 
 ```bash
-npm test          # Python kit (12 tests), attack engine and server modes (24), Challenge game (15)
+npm test          # Python kit (19 tests), attack engine and server modes (24), Challenge game (15)
 npm run type-check
 npm run build     # needs Python 3 for the kit's zip file
 npm run test:a11y # Playwright: WCAG A/AA scan, the functional exhibit gates and the Challenge
