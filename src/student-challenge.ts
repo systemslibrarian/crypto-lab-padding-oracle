@@ -17,6 +17,7 @@ import {
   SHORTEST_MESSAGE,
   createPaddingRecoveryChallenge,
 } from './challenge/padding-recovery.ts';
+import { HINTS } from './challenge-hints.ts';
 
 /** The shared panel can also run JavaScript. This lab offers Python only, so this is never shown. */
 const UNUSED_JAVASCRIPT = 'async function attack() { return new Uint8Array(1); }';
@@ -65,6 +66,7 @@ export const leakyServer: StudentExercise<Uint8Array> = {
     explanation:
       'We choose the previous block, so we choose what each decrypted byte is XORed with. For the last byte we try all 256 values. One of them makes the byte 01, which is valid padding. This value XOR 01 is the last byte of the intermediate value. Then we make the last byte 02 and look for the value that makes the ending 02 02, and so on. When all 16 bytes of the intermediate value are known, we XOR them with the real previous block and get the plaintext. The last byte of a block needs one more question. In the last block, a second value also gives valid padding: the one that leaves the real padding as it is. So we change the byte before it and ask again. Only 01 stays valid. The Encrypt-then-MAC server in the second exercise refuses a changed pair before it decrypts anything, so it gives no such answers.',
   },
+  hints: HINTS['padding-oracle-leaky-server'],
   createGame: () => createPaddingRecoveryChallenge('leaky-server'),
 };
 
@@ -99,6 +101,7 @@ export const encryptThenMac: StudentExercise<Uint8Array> = {
     explanation:
       'This is the program from the first exercise, unchanged. To make a MAC for a changed pair you need the secret MAC key. So the server refuses every changed pair, whatever its padding would be. It decrypts only the two pairs that it made itself, and the answers to those two are the same in every game. So no answer depends on the message. The server still uses CBC mode and the same padding. The fix is the order: check the MAC first, then decrypt.',
   },
+  hints: HINTS['padding-oracle-encrypt-then-mac'],
   createGame: () => createPaddingRecoveryChallenge('encrypt-then-mac'),
 };
 
