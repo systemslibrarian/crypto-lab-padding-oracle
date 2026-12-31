@@ -43,7 +43,7 @@
     "@types/node": "^26.6.12",
     "crypto-lab-hidden-bit": "github:systemslibrarian/crypto-lab-hidden-bit#095510c3304e124b615f1a908b40274aa55b1581",
     "typescript": "^7.1.2",
-    "vite": "^8.4.4",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   }
 }
