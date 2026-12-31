@@ -168,7 +168,7 @@ for (const [name, file, before, after, owner] of cases) {
       `mutation-logs/${name.replaceAll(' ', '-')}.log`,
       result.stdout + result.stderr,
     );
-    const output = result.stdout + result.stderr;
+    const output = (result.stdout + result.stderr).replace(/\x1b\[[0-9;]*m/g, '');
     if (
       result.status === 0 ||
       !/AssertionError|ERR_ASSERTION|Error: expect|Expected values|expected/i.test(output)
